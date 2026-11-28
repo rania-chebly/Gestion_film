@@ -1,0 +1,25 @@
+.footer {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding: 20px clamp(20px, 5vw, 58px);
+  background: #211b1b;
+  color: #c9bebe;
+  font-size: 0.82rem;
+}
+
+.footer-logo {
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

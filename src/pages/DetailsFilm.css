@@ -1,0 +1,14 @@
+.back {
+  display: inline-flex;
+  color: #a71927;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: #74131d;
+}
+
+.star {
+  color: #d69a19;
+}
