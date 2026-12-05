@@ -1,7 +1,11 @@
+import { useContext } from 'react'
 import { NavLink } from 'react-router-dom'
+import FilmContext from '../context/FilmContext.js'
 import './Navbar.css'
 
 function Navbar() {
+  const { favoris } = useContext(FilmContext)
+
   return (
     <nav className="nav" aria-label="Navigation principale">
       <div className="nav-inner">
@@ -10,6 +14,9 @@ function Navbar() {
         </NavLink>
         <NavLink className="nav-link" to="/films">
           Films
+        </NavLink>
+        <NavLink className="nav-link" to="/favoris">
+          Mes favoris ({favoris.length})
         </NavLink>
         <NavLink className="nav-link" to="/contact">
           Contact

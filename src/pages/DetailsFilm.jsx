@@ -1,10 +1,14 @@
+import { useContext } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import FilmContext from '../context/FilmContext.js'
 import './DetailsFilm.css'
 
-function DetailsFilm({ films, setFilms }) {
+function DetailsFilm() {
+  const { films, setFilms, favoris, setFavoris, toggleFavori } = useContext(FilmContext)
   const { id } = useParams()
   const navigate = useNavigate()
   const film = films.find((item) => item.id === Number(id))
+  const estFavori = film ? favoris.includes(film.id) : false
 
   if (!film) {
     return (
@@ -24,6 +28,7 @@ function DetailsFilm({ films, setFilms }) {
     if (!confirmation) return
 
     setFilms((currentFilms) => currentFilms.filter((item) => item.id !== film.id))
+    setFavoris((currentFavoris) => currentFavoris.filter((favoriId) => favoriId !== film.id))
     navigate('/films')
   }
 
@@ -62,6 +67,15 @@ function DetailsFilm({ films, setFilms }) {
             </div>
           </dl>
           <div className="actions">
+            <button
+              type="button"
+              aria-label={estFavori ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+              aria-pressed={estFavori}
+              onClick={() => toggleFavori(film.id)}
+              style={{ border: 0, background: 'none', color: estFavori ? '#b91c2b' : '#766c6c', cursor: 'pointer', fontSize: '1.3rem' }}
+            >
+              {estFavori ? '♥ Retirer des favoris' : '♡ Ajouter aux favoris'}
+            </button>
             <Link className="btn" to={`/films/modifier/${film.id}`}>Modifier</Link>
             <button className="btn-danger" type="button" onClick={supprimerFilm}>Supprimer</button>
           </div>

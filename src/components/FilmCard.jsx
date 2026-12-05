@@ -1,6 +1,12 @@
+import { useContext } from 'react'
 import { Link } from 'react-router-dom'
+import FilmContext from '../context/FilmContext.js'
 import './FilmCard.css'
+
 function FilmCard({ film }) {
+  const { favoris, toggleFavori } = useContext(FilmContext)
+  const estFavori = favoris.includes(film.id)
+
   return (
     <article className="card">
       <Link
@@ -25,6 +31,15 @@ function FilmCard({ film }) {
           <span className="rating" aria-label={`Note ${film.note} sur 10`}>
             <span aria-hidden="true">★</span> {Number(film.note).toFixed(1)}
           </span>
+          <button
+            type="button"
+            aria-label={estFavori ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+            aria-pressed={estFavori}
+            onClick={() => toggleFavori(film.id)}
+            style={{ border: 0, background: 'none', color: estFavori ? '#b91c2b' : '#766c6c', cursor: 'pointer', fontSize: '1.3rem' }}
+          >
+            {estFavori ? '♥' : '♡'}
+          </button>
         </div>
         <h3 className="card-title">{film.titre}</h3>
         <p className="card-director">Réalisé par {film.realisateur}</p>

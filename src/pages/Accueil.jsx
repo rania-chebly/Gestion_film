@@ -1,14 +1,19 @@
+import { useContext } from 'react'
 import { Link } from 'react-router-dom'
+import logo from '../assets/logo.png'
 import FilmGrid from '../components/FilmGrid.jsx'
+import FilmContext from '../context/FilmContext.js'
 import './Accueil.css'
 
-function Accueil({ films }) {
+function Accueil() {
+  const { films } = useContext(FilmContext)
   const filmsEnVedette = films.slice(0, 4)
 
   return (
     <main>
       <section className="hero">
         <div className="hero-text">
+          <img className="hero-logo" src={logo} alt="CinéVault" />
           <span className="eyebrow">Bienvenue dans notre univers</span>
           <h1>Le cinéma,<br /><span>à portée de clic.</span></h1>
           <p>
@@ -28,6 +33,7 @@ function Accueil({ films }) {
 
       <section className="page featured">
         <div className="section-head">
+
           <div>
             <span className="eyebrow">À découvrir</span>
             <h2 className="title">Les films du moment</h2>

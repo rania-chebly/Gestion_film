@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react'
+import { useContext, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import FilmGrid from '../components/FilmGrid.jsx'
+import FilmContext from '../context/FilmContext.js'
 import { genres } from '../data/films.js'
 import './ListeFilms.css'
 
-function ListeFilms({ films }) {
+function ListeFilms() {
+  const { films } = useContext(FilmContext)
   const [recherche, setRecherche] = useState('')
   const [genreChoisi, setGenreChoisi] = useState('')
 

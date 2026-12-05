@@ -1,7 +1,10 @@
+import { useContext } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import FilmForm from '../components/FilmForm.jsx'
+import FilmContext from '../context/FilmContext.js'
 
-function ModifierFilm({ films, setFilms }) {
+function ModifierFilm() {
+  const { films, setFilms } = useContext(FilmContext)
   const { id } = useParams()
   const film = films.find((item) => item.id === Number(id))
 
