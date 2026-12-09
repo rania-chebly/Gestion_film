@@ -3,12 +3,7 @@ import FilmForm from '../components/FilmForm.jsx'
 import FilmContext from '../context/FilmContext.js'
 
 function AjouterFilm() {
-  const { films, setFilms } = useContext(FilmContext)
-
-  function ajouterFilm(newFilm) {
-    const nextId = films.reduce((highestId, film) => Math.max(highestId, film.id), 0) + 1
-    setFilms((currentFilms) => [...currentFilms, { ...newFilm, id: nextId }])
-  }
+  const { ajouterFilm, error } = useContext(FilmContext)
 
   return (
     <main className="page form-page">
@@ -17,6 +12,7 @@ function AjouterFilm() {
       <p className="intro">
         Renseignez les informations du film pour l’ajouter à votre catalogue.
       </p>
+      {error && <p className="error" role="alert">{error}</p>}
       <FilmForm onSave={ajouterFilm} submitLabel="Ajouter le film" />
     </main>
   )

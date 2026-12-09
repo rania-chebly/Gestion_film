@@ -4,7 +4,7 @@ import FilmForm from '../components/FilmForm.jsx'
 import FilmContext from '../context/FilmContext.js'
 
 function ModifierFilm() {
-  const { films, setFilms } = useContext(FilmContext)
+  const { films, modifierFilm, error } = useContext(FilmContext)
   const { id } = useParams()
   const film = films.find((item) => item.id === Number(id))
 
@@ -20,12 +20,6 @@ function ModifierFilm() {
     )
   }
 
-  function modifierFilm(updatedFilm) {
-    setFilms((currentFilms) =>
-      currentFilms.map((item) => item.id === film.id ? { ...updatedFilm, id: film.id } : item),
-    )
-  }
-
   return (
     <main className="page form-page">
       <span className="eyebrow">Votre collection</span>
@@ -33,10 +27,11 @@ function ModifierFilm() {
       <p className="intro">
         Mettez à jour les informations de « {film.titre} ».
       </p>
+      {error && <p className="error" role="alert">{error}</p>}
       <FilmForm
         key={film.id}
         initialFilm={film}
-        onSave={modifierFilm}
+        onSave={(updatedFilm) => modifierFilm(film.id, updatedFilm)}
         submitLabel="Enregistrer les modifications"
       />
     </main>

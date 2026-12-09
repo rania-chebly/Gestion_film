@@ -4,7 +4,7 @@ import FilmContext from '../context/FilmContext.js'
 import './DetailsFilm.css'
 
 function DetailsFilm() {
-  const { films, setFilms, favoris, setFavoris, toggleFavori } = useContext(FilmContext)
+  const { films, favoris, toggleFavori, supprimerFilm, error } = useContext(FilmContext)
   const { id } = useParams()
   const navigate = useNavigate()
   const film = films.find((item) => item.id === Number(id))
@@ -23,18 +23,18 @@ function DetailsFilm() {
     )
   }
 
-  function supprimerFilm() {
+  async function supprimerFilmActuel() {
     const confirmation = window.confirm(`Voulez-vous vraiment supprimer « ${film.titre} » ?`)
     if (!confirmation) return
 
-    setFilms((currentFilms) => currentFilms.filter((item) => item.id !== film.id))
-    setFavoris((currentFavoris) => currentFavoris.filter((favoriId) => favoriId !== film.id))
-    navigate('/films')
+    const success = await supprimerFilm(film.id)
+    if (success) navigate('/films')
   }
 
   return (
     <main className="page details-page">
       <Link className="back" to="/films">← Retour aux films</Link>
+      {error && <p className="error" role="alert">{error}</p>}
       <div className="details">
         <img
           className="poster-large"
@@ -77,7 +77,7 @@ function DetailsFilm() {
               {estFavori ? '♥ Retirer des favoris' : '♡ Ajouter aux favoris'}
             </button>
             <Link className="btn" to={`/films/modifier/${film.id}`}>Modifier</Link>
-            <button className="btn-danger" type="button" onClick={supprimerFilm}>Supprimer</button>
+            <button className="btn-danger" type="button" onClick={supprimerFilmActuel}>Supprimer</button>
           </div>
         </section>
       </div>

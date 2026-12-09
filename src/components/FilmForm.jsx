@@ -57,14 +57,14 @@ function FilmForm({ initialFilm, onSave, submitLabel }) {
     setErrors((currentErrors) => ({ ...currentErrors, [name]: '' }))
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     const validationErrors = validateFilm(film)
     setErrors(validationErrors)
 
     if (Object.keys(validationErrors).length > 0) return
 
-    onSave({
+    const success = await onSave({
       ...film,
       titre: film.titre.trim(),
       realisateur: film.realisateur.trim(),
@@ -72,7 +72,9 @@ function FilmForm({ initialFilm, onSave, submitLabel }) {
       duree: Number(film.duree),
       note: Number(film.note),
     })
-    navigate(initialFilm ? `/films/${initialFilm.id}` : '/films')
+    if (success) {
+      navigate(initialFilm ? `/films/${initialFilm.id}` : '/films')
+    }
   }
 
   return (

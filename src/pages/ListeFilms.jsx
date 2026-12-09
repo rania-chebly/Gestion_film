@@ -6,7 +6,7 @@ import { genres } from '../data/films.js'
 import './ListeFilms.css'
 
 function ListeFilms() {
-  const { films } = useContext(FilmContext)
+  const { films, loading, error } = useContext(FilmContext)
   const [recherche, setRecherche] = useState('')
   const [genreChoisi, setGenreChoisi] = useState('')
 
@@ -62,7 +62,16 @@ function ListeFilms() {
         {filmsFiltres.length} {filmsFiltres.length > 1 ? 'films trouvés' : 'film trouvé'}
       </p>
 
-      {filmsFiltres.length > 0 ? (
+      {loading ? (
+        <div className="empty" role="status">
+          <h2>Chargement des films...</h2>
+        </div>
+      ) : error ? (
+        <div className="empty" role="alert">
+          <h2>Impossible de charger les films</h2>
+          <p>{error}</p>
+        </div>
+      ) : filmsFiltres.length > 0 ? (
         <FilmGrid films={filmsFiltres} />
       ) : (
         <div className="empty">
