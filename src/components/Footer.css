@@ -1,13 +1,16 @@
 .footer {
   display: flex;
-  min-height: 76px;
+  min-height: 94px;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   margin-top: auto;
-  padding: 20px clamp(20px, 5vw, 58px);
-  background: #211b1b;
-  color: #c9bebe;
+  padding: 24px clamp(24px, 6vw, 78px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(166, 35, 51, 0.15), transparent 34%),
+    #1d1819;
+  color: #bfb4b1;
   font-size: 0.82rem;
 }
 

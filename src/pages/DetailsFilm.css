@@ -1,14 +1,45 @@
 .back {
   display: inline-flex;
-  color: #a71927;
+  align-items: center;
+  min-height: 36px;
+  color: var(--color-wine);
   font-weight: 700;
   text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s ease;
 }
 
 .back:hover {
-  color: #74131d;
+  color: var(--color-wine-dark);
+  transform: translateX(-3px);
 }
 
 .star {
-  color: #d69a19;
+  color: #c28b2e;
+}
+
+.details {
+  align-items: center;
+  gap: clamp(32px, 6vw, 76px);
+  margin-top: 34px;
+}
+
+.poster-large {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 17px;
+  box-shadow: 0 24px 54px rgba(42, 25, 25, 0.18);
+}
+
+.facts div {
+  border-color: var(--color-line);
+  border-radius: 11px;
+  background: linear-gradient(145deg, #fff, #faf8f6);
+}
+
+.facts dt {
+  color: #8b7973;
+  letter-spacing: 0.07em;
+}
+
+.details-info h1 {
+  color: var(--color-ink);
 }

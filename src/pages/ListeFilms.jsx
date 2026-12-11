@@ -2,7 +2,7 @@ import { useContext, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import FilmGrid from '../components/FilmGrid.jsx'
 import FilmContext from '../context/FilmContext.js'
-import { genres } from '../data/films.js'
+import { genres } from '../data/genres.js'
 import './ListeFilms.css'
 
 function ListeFilms() {
@@ -58,16 +58,16 @@ function ListeFilms() {
         </div>
       </div>
 
-      <p className="count" aria-live="polite">
+      <p className="count" >
         {filmsFiltres.length} {filmsFiltres.length > 1 ? 'films trouvés' : 'film trouvé'}
       </p>
 
       {loading ? (
-        <div className="empty" role="status">
+        <div className="empty" >
           <h2>Chargement des films...</h2>
         </div>
       ) : error ? (
-        <div className="empty" role="alert">
+        <div className="empty">
           <h2>Impossible de charger les films</h2>
           <p>{error}</p>
         </div>

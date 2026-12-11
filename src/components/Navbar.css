@@ -1,22 +1,27 @@
 .nav {
-  border-bottom: 1px solid #eee6e6;
-  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid rgba(233, 228, 225, 0.9);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 7px 20px rgba(39, 27, 27, 0.035);
+  backdrop-filter: blur(14px);
 }
 
 .nav-inner {
   display: flex;
   width: min(100% - 48px, 1120px);
   align-items: center;
-  gap: 30px;
+  gap: 34px;
   margin: 0 auto;
 }
 
 .nav-link {
   display: inline-flex;
-  min-height: 56px;
+  min-height: 62px;
   align-items: center;
-  border-bottom: 3px solid transparent;
-  color: #665d5d;
+  border-bottom: 2px solid transparent;
+  color: #6f6663;
   font-size: 0.93rem;
   font-weight: 650;
   text-decoration: none;
@@ -25,28 +30,42 @@
 
 .nav-link:hover,
 .nav-link.active {
-  border-bottom-color: #b91c2b;
-  color: #a71927;
+  border-bottom-color: var(--color-wine);
+  color: var(--color-wine);
 }
 
 .nav-add {
   margin-left: auto;
-  color: #a71927;
+  color: var(--color-wine);
 }
 
 .nav-add span {
-  margin-right: 7px;
-  font-size: 1.2rem;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: rgba(169, 31, 50, 0.09);
+  font-size: 1.1rem;
 }
 
 @media (max-width: 600px) {
   .nav-inner {
-    width: min(100% - 32px, 1120px);
-    gap: 20px;
+    width: 100%;
+    gap: 22px;
+    overflow-x: auto;
+    padding: 0 16px;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar {
+    display: none;
   }
 
   .nav-link {
-    min-height: 50px;
+    min-height: 54px;
+    flex: 0 0 auto;
     font-size: 0.86rem;
   }
 

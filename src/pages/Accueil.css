@@ -1,15 +1,41 @@
 .hero {
   position: relative;
   display: grid;
-  min-height: 430px;
-  grid-template-columns: 1.1fr 0.9fr;
+  min-height: 500px;
+  grid-template-columns: 1.08fr 0.92fr;
   align-items: center;
   overflow: hidden;
-  padding: 54px clamp(24px, 7vw, 86px);
+  padding: 62px clamp(28px, 8vw, 118px);
   background:
-    radial-gradient(ellipse at 82% 50%, rgba(166, 29, 42, 0.38), transparent 38%),
-    linear-gradient(118deg, #211819 0%, #2d2021 55%, #481d23 100%);
+    radial-gradient(ellipse at 78% 48%, rgba(185, 39, 57, 0.36), transparent 34%),
+    radial-gradient(ellipse at 30% 105%, rgba(216, 170, 85, 0.1), transparent 38%),
+    linear-gradient(118deg, #191516 0%, #251a1b 55%, #401c22 100%);
   color: #fff;
+}
+
+.hero::before,
+.hero::after {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  animation: hero-orbit 16s ease-in-out infinite alternate;
+}
+
+.hero::before {
+  top: -260px;
+  right: -120px;
+  width: 660px;
+  height: 660px;
+}
+
+.hero::after {
+  top: -205px;
+  right: -65px;
+  width: 550px;
+  height: 550px;
+  animation-delay: -8s;
 }
 
 .hero-text {
@@ -18,62 +44,76 @@
   max-width: 590px;
 }
 
+.hero-text > * {
+  animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-text > :nth-child(1) { animation-delay: 0.05s; }
+.hero-text > :nth-child(2) { animation-delay: 0.13s; }
+.hero-text > :nth-child(3) { animation-delay: 0.21s; }
+.hero-text > :nth-child(4) { animation-delay: 0.29s; }
+.hero-text > :nth-child(5) { animation-delay: 0.37s; }
+
 .hero-logo {
   display: block;
-  width: 140px;
-  margin-bottom: 16px;
+  width: 132px;
+  margin-bottom: 23px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
 }
 
 .hero .eyebrow {
-  color: #ff9aa4;
+  color: #eab9a0;
 }
 
 .hero h1 {
   margin: 0;
   color: #fff;
-  font-size: clamp(2.8rem, 6vw, 5rem);
-  letter-spacing: -0.065em;
+  font-size: clamp(3rem, 6.4vw, 5.5rem);
+  letter-spacing: -0.07em;
   line-height: 0.98;
 }
 
 .hero h1 span {
-  color: #f27b86;
+  color: #e9a1a1;
 }
 
 .hero p {
   max-width: 480px;
-  margin: 20px 0 26px;
-  color: #e2d4d4;
-  font-size: 1.04rem;
-  line-height: 1.7;
+  margin: 23px 0 30px;
+  color: #d7cdca;
+  font-size: 1.06rem;
+  line-height: 1.8;
 }
 
 .hero-art {
   position: relative;
   display: flex;
-  min-height: 310px;
+  min-height: 370px;
   align-items: center;
   justify-content: center;
+  animation: hero-art-in 0.9s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .film-frame {
   position: relative;
-  width: min(250px, 68%);
-  height: 310px;
+  width: min(270px, 68%);
+  height: 350px;
   overflow: hidden;
-  border: 8px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
+  border: 8px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
   background: #3e2528;
-  box-shadow: 18px 22px 0 rgba(0, 0, 0, 0.2), 0 28px 60px rgba(0, 0, 0, 0.35);
-  transform: rotate(5deg);
+  box-shadow: 18px 22px 0 rgba(0, 0, 0, 0.18), 0 32px 70px rgba(0, 0, 0, 0.4);
+  transform: rotate(4deg);
+  animation: poster-float 5s 1.1s ease-in-out infinite;
 }
 
 .film-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.86;
+  opacity: 0.9;
 }
 
 .play {
@@ -81,14 +121,15 @@
   top: 50%;
   left: 50%;
   display: grid;
-  width: 54px;
-  height: 54px;
+  width: 60px;
+  height: 60px;
   place-items: center;
   padding-left: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 50%;
-  background: rgba(25, 18, 18, 0.55);
+  background: rgba(25, 18, 18, 0.62);
   color: white;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
   transform: translate(-50%, -50%);
 }
 
@@ -100,18 +141,94 @@
   width: 76px;
   height: 76px;
   place-content: center;
-  border: 2px solid #f27b86;
+  border: 2px solid #e6a054;
   border-radius: 50%;
-  color: #ffb1b8;
+  background: rgba(27, 21, 21, 0.35);
+  color: #f3c27b;
   font-size: 0.76rem;
   font-weight: 850;
   line-height: 1.1;
   text-align: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
   transform: rotate(12deg);
+  animation: stamp-in 0.55s 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .featured {
-  margin-top: 52px;
+  margin-top: 66px;
+}
+
+.featured > .section-head,
+.featured > .empty {
+  animation: hero-rise 0.65s 0.18s ease-out both;
+}
+
+.featured .films > .card {
+  animation: hero-rise 0.6s ease-out both;
+}
+
+.featured .films > .card:nth-child(1) { animation-delay: 0.2s; }
+.featured .films > .card:nth-child(2) { animation-delay: 0.29s; }
+.featured .films > .card:nth-child(3) { animation-delay: 0.38s; }
+.featured .films > .card:nth-child(4) { animation-delay: 0.47s; }
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@keyframes hero-art-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes poster-float {
+  0%,
+  100% {
+    transform: rotate(4deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(2deg) translateY(-9px);
+  }
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(0) scale(0.65);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(12deg) scale(1);
+  }
+}
+
+@keyframes hero-orbit {
+  from {
+    opacity: 0.45;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.03);
+  }
 }
 
 @media (max-width: 720px) {
@@ -122,7 +239,7 @@
   }
 
   .hero-art {
-    min-height: 285px;
+    min-height: 300px;
   }
 
   .film-frame {
@@ -133,5 +250,29 @@
   .stamp {
     right: 18%;
     bottom: 10%;
+  }
+}
+
+@media (max-width: 430px) {
+  .hero {
+    padding: 42px 20px 14px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 14vw, 4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero::after,
+  .hero-text > *,
+  .hero-art,
+  .film-frame,
+  .stamp,
+  .featured > .section-head,
+  .featured > .empty,
+  .featured .films > .card {
+    animation: none;
   }
 }

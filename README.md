@@ -6,10 +6,23 @@ university-app.
 
 ## Démarrer
 
+Lancez l’API dans un premier terminal :
+
+```sh
+cd api-films
+npm install
+npm start
+```
+
+Gardez ce terminal ouvert. Dans un deuxième terminal, à la racine du projet,
+lancez l’application React :
+
 ```sh
 npm install
 npm run dev
 ```
+
+L’API est disponible à l’adresse `http://localhost:3000/movies`.
 
 ## Fonctionnalités
 
@@ -17,7 +30,4 @@ npm run dev
 - Consulter les détails, ajouter, modifier et supprimer un film.
 - Valider les champs du formulaire (titre, réalisateur, genre, année, durée,
   note et URL de l’affiche).
-- Données d’exemple et modifications conservées en mémoire pendant la session.
-
-Les exemples sont définis dans `src/data/films.js`. Aucun serveur ni appel API
-n’est utilisé; les données sont réinitialisées au rechargement de la page.
+- Les données du catalogue sont chargées depuis l’API JSON.

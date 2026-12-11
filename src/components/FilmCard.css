@@ -1,24 +1,25 @@
 .card {
   overflow: hidden;
-  border: 1px solid #eee7e7;
-  border-radius: 12px;
+  border: 1px solid #eee8e5;
+  border-radius: 15px;
   background: #fff;
-  box-shadow: 0 7px 22px rgba(42, 25, 25, 0.055);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 24px rgba(42, 25, 25, 0.055);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 15px 32px rgba(42, 25, 25, 0.11);
+  border-color: #e4d6d1;
+  transform: translateY(-6px);
+  box-shadow: 0 20px 38px rgba(42, 25, 25, 0.13);
 }
 
 .poster-link {
   position: relative;
   display: block;
-  height: 244px;
+  height: 268px;
   overflow: hidden;
   background:
-    linear-gradient(140deg, rgba(52, 18, 23, 0.35), rgba(185, 28, 43, 0.35)),
+    linear-gradient(140deg, rgba(52, 18, 23, 0.25), rgba(185, 28, 43, 0.25)),
     #332426;
 }
 
@@ -26,7 +27,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.35s ease;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .card:hover .poster {
@@ -37,16 +38,18 @@
   position: absolute;
   right: 12px;
   bottom: 12px;
-  padding: 5px 9px;
-  border-radius: 5px;
-  background: rgba(25, 18, 18, 0.82);
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(25, 18, 18, 0.78);
   color: #fff;
   font-size: 0.78rem;
   font-weight: 700;
+  backdrop-filter: blur(8px);
 }
 
 .card-body {
-  padding: 17px 18px 19px;
+  padding: 18px 19px 20px;
 }
 
 .card-top {
@@ -57,14 +60,14 @@
 }
 
 .genre {
-  color: #8a7373;
+  color: #8c7771;
   font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
 }
 
 .rating {
-  color: #433333;
+  color: #433a37;
   font-size: 0.84rem;
   font-weight: 750;
 }
@@ -75,7 +78,7 @@
 
 .card-title {
   margin: 12px 0 5px;
-  color: #261e1e;
+  color: var(--color-ink);
   font-size: 1.15rem;
   line-height: 1.3;
 }
@@ -83,7 +86,7 @@
 .card-director {
   min-height: 22px;
   margin: 0;
-  color: #766c6c;
+  color: var(--color-muted);
   font-size: 0.85rem;
 }
 
@@ -91,13 +94,27 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 16px;
-  color: #a71927;
+  margin-top: 17px;
+  color: var(--color-wine);
   font-size: 0.88rem;
   font-weight: 750;
   text-decoration: none;
+  transition: gap 0.18s ease, color 0.18s ease;
 }
 
 .more:hover {
-  color: #74131d;
+  gap: 12px;
+  color: var(--color-wine-dark);
+}
+
+@media (max-width: 680px) {
+  .poster-link {
+    height: 225px;
+  }
+}
+
+@media (max-width: 430px) {
+  .poster-link {
+    height: 290px;
+  }
 }

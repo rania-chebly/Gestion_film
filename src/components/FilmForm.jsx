@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { genres } from '../data/films.js'
+import { genres } from '../data/genres.js'
 
 const currentYear = new Date().getFullYear()
 
